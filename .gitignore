@@ -5,3 +5,6 @@ node_modules/
 yarn-debug.log*
 yarn-error.log*
 convocatorias-460619-ffaa5974c73a.json
+.vercel
+.env*
+scripts/backups/
