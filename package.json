@@ -17,8 +17,8 @@
     "swagger-ui-express": "^5.0.1"
   },
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js",
+    "start": "node --require ./scripts/preloadSlowBuffer.cjs index.js",
+    "dev": "nodemon --exec \"node --require ./scripts/preloadSlowBuffer.cjs\" index.js",
     "syntax-check": "node --check index.js",
     "lint": "eslint . --ext .js",
     "check": "yarn syntax-check && yarn lint",

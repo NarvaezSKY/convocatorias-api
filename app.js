@@ -11,12 +11,17 @@ import { FRONTEND_DEV_URL, FRONTEND_PROD_URL, FRONTEND_STG_URL } from "./config/
 
 const app = express();
 
+const devOrigins = (FRONTEND_DEV_URL ?? "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 const corsOptions = {
   origin: [
-    FRONTEND_DEV_URL,
+    ...devOrigins,
     FRONTEND_STG_URL,
     FRONTEND_PROD_URL
-  ],
+  ].filter(Boolean),
   optionsSuccessStatus: 200,
   credentials: true,
 };
